@@ -28,7 +28,7 @@ struct ClientController: RouteCollection {
     }
 
     private func client(req: Request) async throws -> Response {
-        guard let path = req.url.path.dropFirst().removingPercentEncoding else {
+        guard let path = req.url.path.dropFirst().removingPercentEncoding?.precomposedStringWithCanonicalMapping else {
             throw Abort(.badRequest)
         }
 

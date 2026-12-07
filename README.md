@@ -91,7 +91,7 @@ Request resources using `GET /<path>`. The server first checks for a file under 
 | Request | Resource |
 |---------|----------|
 | `GET /BGM/01.mp3` | Background music |
-| `GET /data/texture/À¯ÀúÀÎÅÍÆäÀÌ½º/bgi_temp.bmp` | Texture from the client data |
+| `GET /data/texture/유저인터페이스/bgi_temp.bmp` | Texture from the client data |
 
 Percent-encode resource paths when constructing request URLs.
 
