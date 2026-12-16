@@ -18,9 +18,12 @@ struct ClientController: RouteCollection {
 
         self.resourcesDirectory = resourcesDirectory
 
-        self.grfArchives = [
-            GRFArchive(url: resourcesDirectory.appending(path: "data.grf")),
+        let grfURLs = [
+            resourcesDirectory.appending(path: "data.grf"),
         ]
+        self.grfArchives = grfURLs.compactMap { url in
+            try? GRFArchive(url: url)
+        }
     }
 
     func boot(routes: any RoutesBuilder) throws {
@@ -45,9 +48,10 @@ struct ClientController: RouteCollection {
 
         let grfPath = GRFPath(components: components)
         for grfArchive in grfArchives {
-            if let entryNode = await grfArchive.entryNode(at: grfPath) {
-                let data = try await grfArchive.contentsOfEntryNode(at: entryNode.path)
-                return Response(body: .init(data: data))
+            if let entryNode = grfArchive.entryNode(at: grfPath) {
+                let data = try grfArchive.contentsOfEntryNode(at: entryNode.path)
+                let body = Response.Body(data: data)
+                return Response(body: body)
             }
         }
 
