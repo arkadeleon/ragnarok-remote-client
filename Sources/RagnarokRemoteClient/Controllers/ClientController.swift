@@ -48,8 +48,8 @@ struct ClientController: RouteCollection {
 
         let grfPath = GRFPath(components: components)
         for grfArchive in grfArchives {
-            if let entryNode = grfArchive.entryNode(at: grfPath) {
-                let data = try grfArchive.contentsOfEntryNode(at: entryNode.path)
+            if let entry = grfArchive.entry(at: grfPath) {
+                let data = try grfArchive.contentsOfEntry(at: entry.path)
                 let body = Response.Body(data: data)
                 return Response(body: body)
             }
